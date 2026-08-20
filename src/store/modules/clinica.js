@@ -452,7 +452,7 @@ const clinica = {
         estado
       );
       if (p.tipo != 0) {
-        ruta = consultasPorMedico(
+        ruta = this.$app.appConfig.apiUrl + consultasPorMedico(
           context.state.consultaBuscador.medicoId,
           estado
         );

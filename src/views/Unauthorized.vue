@@ -7,7 +7,7 @@
             <b-colxx xxs="12" md="10" class="mx-auto my-auto">
               <b-card class="auth-card" no-body>
                 <div class="position-relative image-side">
-                  <p class="text-white h2">ANCRIS - Sistema integrado</p>
+                  <p class="text-white h2">ECUAMEDICA - Sistema integrado</p>
                   <p class="white mb-0">Version 1.0</p>
                 </div>
                 <div class="form-side">

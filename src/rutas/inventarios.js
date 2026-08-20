@@ -34,8 +34,8 @@ export const  movimientoPorId = function(id) {
   return `${rutaBase}/movimientos/${id}`;
 };
 
-export const movimientosBuscar = function(tipo, filtro, estado, desde, hasta, clase, bodega) {
-  return `${rutaBase}/movimientos/bodega/${bodega}/clase/${clase}/estado/${estado}/desde/${desde}/hasta/${hasta}/tipo/${tipo}/filtro/${filtro}/buscar`;
+export const movimientosBuscar = function(tipoBusca, filtro, estado, desde, hasta, clase, bodega) {
+  return `${rutaBase}/movimientos/bodega/${bodega}/clase/${clase}/estado/${estado}/desde/${desde}/hasta/${hasta}/tipobusca/${tipoBusca}/tipo/${clase}/filtro/${filtro}/buscar`;
 }
 
 export const movimientoModificarEstado = function(id, estado) {

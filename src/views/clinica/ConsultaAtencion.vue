@@ -362,6 +362,219 @@
           </b-colxx>
         </b-row>
       </b-tab>
+      <b-tab :title="$t('vista.clinica.consultas.valoracion-cardio')">
+        <b-row>
+          <b-colxx xxs="12">
+            <b-card class="mb-4">
+              <template v-if="!lectura" #header>
+                <b-refresh-button @click="cargarValoraCardio" />
+                <h4 class="mt-4 ml-2">{{ $t('vista.clinica.consultas.valoracion-cardio') }}</h4>
+                <b-row class="ml-1 mr-1">
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.solicitante" placeholder="Medico solicitante"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.paciente" placeholder="Paciente"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.fecha" placeholder="Fecha"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.paciente_edad" placeholder="Edad"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.paciente_sexo" placeholder="Sexo"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.hipertension" placeholder="Hipertenso(a)"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.diabetico" placeholder="Diabetico(a)"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.dislipidemia" placeholder="Dislipidemia"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.peso" placeholder="Peso (Kg)"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.talla" placeholder="Estatura (Cm)"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.imc" placeholder="IMC"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.motivo" placeholder="Motivo de consulta"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.antecedentes_personales" placeholder="Antecedentes pers."/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.habitos" placeholder="Habitos"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.examen_fisico" placeholder="Examen fisico"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.presion" placeholder="Presion arterial"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.ritmo" placeholder="Ritmo"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.fauricular" placeholder="F. Auricular"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.fventricular" placeholder="F. Ventricular"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.ejelec" placeholder="Eje electrico"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.complejo_qrs" placeholder="Complejo QRS"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.complejo_qtc" placeholder="Complejo QTC"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.ondat" placeholder="Onda T"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.observacion" placeholder="electrocardiograma"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.dx" placeholder="DX"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.riesgo_nivel" placeholder="Nivel de riesgo"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.escala" placeholder="Escala"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.tipocirugia" placeholder="Tipo de cirugia"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.profesional" placeholder="Medico"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="valoraCardioDatos.profesional_registro" placeholder="Registro profesional"/>
+                  </b-colxx>
+                  <b-colxx md="12" lg="12" sm="12">
+                    <b-form-textarea v-model="valoraCardioDatos.sugerencia" placeholder="Sugerencias"/>
+                  </b-colxx>
+                </b-row>
+              </template>
+              <template #footer>
+                <b-row class="ml-1 mr-1">
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-button @click="valoraCardioImprimir()">Imprimir</b-button>
+                  </b-colxx>
+                </b-row>
+              </template>
+              <quill-editor class="qeditor"
+                ref="txtValoraCardio"
+                id="txtValoraCardio"
+                v-model="valoraCardio"
+                :options="informeEditorOps"
+                :disabled="lectura"
+              >
+              </quill-editor>
+            </b-card>
+          </b-colxx>
+        </b-row>
+      </b-tab>
+      <b-tab :title="$t('vista.clinica.consultas.informe-ekg')">
+        <b-row>
+          <b-colxx xxs="12">
+            <b-card class="mb-4">
+              <template v-if="!lectura" #header>
+                <b-refresh-button @click="cargarInformeEKG" />
+                <h4 class="mt-4 ml-2">{{ $t('vista.clinica.consultas.informe-ekg') }}</h4>
+                <b-row class="ml-1 mr-1">
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.paciente" placeholder="Paciente"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.medicosol" placeholder="Medico solicitante"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.fecha" placeholder="Fecha"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.ritmo" placeholder="Ritmo"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.frecuencia" placeholder="Frecuencia"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.ejelec" placeholder="Eje electrico"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.ondap" placeholder="Onda P"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.qrs" placeholder="QRS"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.st" placeholder="ST"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.ondat" placeholder="Onda T"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.pr" placeholder="PR"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.arritmia" placeholder="Arritmia"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.interpretacion" placeholder="Interpretacion"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.conclusion" placeholder="Conclusion"/>
+                  </b-colxx>
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-form-input v-model="informeEKGDatos.profesional" placeholder="Medico"/>
+                  </b-colxx>
+                </b-row>
+              </template>
+              <template #footer>
+                <b-row class="ml-1 mr-1">
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-button @click="informeEKGImprimir()">Imprimir</b-button>
+                  </b-colxx>
+                </b-row>
+              </template>
+              <quill-editor ref="txtInformeEKG"
+                            v-model="informeEKG"
+                            :options="informeEditorOps"
+                            :disabled="lectura">
+              </quill-editor>
+            </b-card>
+          </b-colxx>
+        </b-row>
+      </b-tab>
+      <b-tab :title="$t('vista.clinica.consultas.informe-eco')">
+        <b-row>
+          <b-colxx xxs="12">
+            <b-card class="mb-4" :title="$t('vista.clinica.consultas.informe-eco')">
+              <template #footer>
+                <b-row class="ml-1 mr-1">
+                  <b-colxx md="4" lg="3" sm="12">
+                    <b-button @click="informeEcoImprimir()">Imprimir</b-button>
+                  </b-colxx>
+                </b-row>
+              </template>
+              <quill-editor ref="txtInformeEco"
+                            v-model="consulta.informeEco"
+                            :options="informeEditorOps"
+                            :disabled="lectura">
+            </quill-editor>
+            </b-card>
+          </b-colxx>
+        </b-row>
+      </b-tab>
       <b-tab :title="$t('vista.clinica.consultas.certificado')">
         <b-row>
           <b-colxx xxs="12">
@@ -474,7 +687,7 @@
     </b-tabs>
     <div id="prnInforme">
       <div class="invisible">
-        <span v-html="imprimibleInforme"/>
+        <span v-html="imprimibleInforme" style="white-space: pre-wrap; overflow-wrap: break-word;"/>
       </div>
     </div>
   </div>
@@ -574,6 +787,69 @@ export default {
         codigo: "",
       },
       selDiagnosticoVer: false,
+      valoraCardio: '<p class="ql-align-center"><strong class="ql-size-large">VALORACION CARDIOLOGICA</strong></p><p>:solicitante:</p><p><strong>NOMBRE</strong>: :paciente: </p><p><strong>EDAD</strong>: :paciente_edad:   					<strong>SEXO</strong>: :paciente_sexo:</p><p><strong>FECHA</strong>: :fecha:</p><p class="ql-align-center"><strong class="ql-size-large">FACTORES DE RIESGO</strong></p><p><br></p><p class="ql-align-justify"><strong>HIPERTENSION</strong>: :hipertension:  		<strong>DIABETICO</strong>: :diabetico:  <strong>DISLIPIDEMIA</strong>: :dislipidemia:  </p><p class="ql-align-justify"><strong>PESO</strong>: :peso: 		<strong>TALLA</strong>: :talla: 		<strong>IMC</strong>.: :imc:</p><p><br></p><p><strong>MOTIVO DE CONSULTA:</strong> :motivo:</p><p><br></p><p><strong>ANTECEDENTES PERSONALES</strong>: :antecedentes_personales:</p><p><strong>HABITOS</strong>: :habitos:</p><p><strong>EXAMEN FISICO</strong>: :examen_fisico:</p><p><strong>SIGNOS VITALES</strong>: </p><p>Presion Arterial (mmHG): 	Supina: :presion: mmHG</p><p><br></p><p class="ql-align-center"><strong class="ql-size-large">INTERPRETACION ELECTROCARDIOGRAFICA:</strong></p><p><br></p><p class="ql-align-justify"><strong>Ritmo</strong>: :ritmo:      					</p><p><strong>F. Auricular</strong>: :fauricular:					<strong>F. Ventricular</strong>: :fventricular:</p><p><strong>Eje electrico</strong>: :ejelec:</p><p><strong>Onda T.</strong> :ondat:										<strong>Complejo QTC</strong>: :complejo_qtc: <strong>Complejo QRS</strong>: :complejo_qrs:</p><p><strong>ELECTROCARDIOGRAMA:</strong> :observacion:</p><p><br></p><p><strong>Dx</strong>: :dx:</p><p><br></p><p class="ql-align-center"><strong class="ql-size-large">VALORACION PREQUIRURGICA</strong></p><p><strong>RIESGO QUIRURGICO: </strong></p><p>RIESGO :riesgo_nivel: :escala:</p><p><strong>TIPO DE CIRUGIA</strong>: :tipocirugia:</p><p><strong>SUGERENCIAS</strong>: :sugerencia:</p><p><br></p><p><br></p><p class="ql-align-center">ATENTAMENTE</p><p class="ql-align-center"><br></p><p class="ql-align-center"><strong>:profesional:</strong></p><p class="ql-align-center"><strong>CARDIOLOGO</strong></p><p class="ql-align-center">:profesional_registro:</p>',
+      informeEKG: '<p class="ql-align-center"><strong class="ql-size-large">INFORME DE ELECTROCARDIOGRAMA</strong></p><p><br></p><p><br></p><p><strong>PACIENTE</strong>: :paciente:</p><p><strong>MEDICO SOLICITANTE DEL EKG</strong>: :medicosol:</p><p><strong>FECHA</strong>: :fecha:</p><p><br></p><p><br></p><p class="ql-indent-1"><strong class="ql-size-large">RITMO</strong><span class="ql-size-large">: :ritmo:</span></p><p class="ql-indent-1"><strong class="ql-size-large">FRECUENCIA</strong><span class="ql-size-large">: :frecuencia:</span></p><p class="ql-indent-1"><strong class="ql-size-large">EJE ELECTRICO</strong><span class="ql-size-large">: :ejelec:</span></p><p class="ql-indent-1"><strong class="ql-size-large">ONDA P</strong><span class="ql-size-large">: :ondap:</span></p><p class="ql-indent-1"><strong class="ql-size-large">QRS</strong><span class="ql-size-large">: :qrs:</span></p><p class="ql-indent-1"><strong class="ql-size-large">ST</strong><span class="ql-size-large">: :st:</span></p><p class="ql-indent-1"><strong class="ql-size-large">ONDA T</strong><span class="ql-size-large">: :ondat:</span></p><p class="ql-indent-1"><strong class="ql-size-large">PR</strong><span class="ql-size-large">: :pr:</span></p><p class="ql-indent-1"><strong class="ql-size-large">ARRITMIA</strong><span class="ql-size-large">: :arritmia:</span></p><p class="ql-indent-1"><strong class="ql-size-large">INTERPRETACION DE EKG</strong><span class="ql-size-large">: :interpretacion:</span></p><p class="ql-indent-1"><strong class="ql-size-large">CONCLUSION</strong><span class="ql-size-large">: :conclusion:</span></p><p><br></p><p><br></p><p><br></p><p><br></p><p><br></p><p class="ql-align-center"><strong class="ql-size-large">:profesional:</strong></p><p class="ql-align-center">CARDIOLOGO</p>',
+      informeEKGDatos: {
+        ejecutado: false,
+        visible: false,
+        especialidadId: 18,
+        paciente: '',
+        medicosol: '',
+        fecha: '',
+        ritmo: '',
+        frecuencia: '',
+        ejelec: '',
+        ondap: '',
+        qrs: '',
+        st: '',
+        ondat: '',
+        pr: '',
+        arritmia: '',
+        interpretacion: '',
+        conclusion: '',
+        profesional: '',
+        profesional_registro: ''
+      },
+      valoraCardioDatos: {
+        ejecutado: false,
+        visible: false,
+        especialidadId: 18,
+        paciente: '',
+        fecha: '',
+        paciente_edad: '',
+        paciente_sexo: '',
+        hipertension: '',
+        diabetico: '',
+        peso: '',
+        talla: '',
+        imc: '',
+        motivo: '',
+        antecedentes_personales: '',
+        habitos: '',
+        examen_fisico: '',
+        presion: '',
+        ritmo: '',
+        fauricular: '',
+        fventricular: '',
+        ejelec: '',
+        complejo_qrs: '',
+        complejo_qtc: '',
+        ondat: '',
+        observacion: '',
+        dx: '',
+        riesgo_nivel: '',
+        escala: '',
+        sugerencia: '',
+        profesional: '',
+        profesional_registro: '',
+        dislipidemia: '',
+        solicitante: '',
+        tipocirugia: ''
+      },
+      informeEjecutado: {
+        valoraCardio: false,
+        EKG: false
+      },
       certificado: '',
       imprimibleInforme: "",
       examenesSeleccion: [],
@@ -829,8 +1105,79 @@ export default {
     diagnosticoSeleccionado() {
       this.consulta.diagnostico_cie = this.selDiagnostico.codigo;
     },
+    cargarValoraCardio() {
+      let res = this.valoraCardio.replace(':paciente:', this.valoraCardioDatos.paciente);
+      res = res.replace(':fecha:', this.valoraCardioDatos.fecha);
+      res = res.replace(':paciente_edad:', this.valoraCardioDatos.paciente_edad);
+      res = res.replace(':paciente_sexo:', this.valoraCardioDatos.paciente_sexo);
+      res = res.replace(':hipertension:', this.valoraCardioDatos.hipertension);
+      res = res.replace(':diabetico:', this.valoraCardioDatos.diabetico);
+      res = res.replace(':peso:', this.valoraCardioDatos.peso);
+      res = res.replace(':talla:', this.valoraCardioDatos.talla);
+      res = res.replace(':imc:', this.valoraCardioDatos.imc);
+      res = res.replace(':motivo:', this.valoraCardioDatos.motivo);
+      res = res.replace(':antecedentes_personales:', this.valoraCardioDatos.antecedentes_personales);
+      res = res.replace(':habitos:', this.valoraCardioDatos.habitos);
+      res = res.replace(':examen_fisico:', this.valoraCardioDatos.examen_fisico);
+      res = res.replace(':presion:', this.valoraCardioDatos.presion);
+      res = res.replace(':ritmo:', this.valoraCardioDatos.ritmo);
+      res = res.replace(':fauricular:', this.valoraCardioDatos.fauricular);
+      res = res.replace(':fventricular:', this.valoraCardioDatos.fventricular);
+      res = res.replace(':ejelec:', this.valoraCardioDatos.ejelec);
+      res = res.replace(':complejo_qrs:', this.valoraCardioDatos.complejo_qrs);
+      res = res.replace(':complejo_qtc:', this.valoraCardioDatos.complejo_qtc);
+      res = res.replace(':ondat:', this.valoraCardioDatos.ondat);
+      res = res.replace(':observacion:', this.valoraCardioDatos.observacion);
+      res = res.replace(':dx:', this.valoraCardioDatos.dx);
+      res = res.replace(':riesgo_nivel:', this.valoraCardioDatos.riesgo_nivel);
+      res = res.replace(':escala:', this.valoraCardioDatos.escala);
+      res = res.replace(':sugerencia:', this.valoraCardioDatos.sugerencia);
+      res = res.replace(':profesional:', this.valoraCardioDatos.profesional);
+      res = res.replace(':profesional_registro:', 'R.M.S.P.: ' + this.valoraCardioDatos.profesional_registro);
+      res = res.replace(':dislipidemia:', this.valoraCardioDatos.dislipidemia);
+      res = res.replace(':solicitante:', this.valoraCardioDatos.solicitante);
+      res = res.replace(':tipocirugia:', this.valoraCardioDatos.tipocirugia);
+      this.valoraCardio = res;
+      this.informeEjecutado.valoraCardio = true;
+    },
+    cargarInformeEKG() {
+      let res = this.informeEKG.replace(':paciente:', this.informeEKGDatos.paciente);
+        res = res.replace(':paciente:', this.informeEKGDatos.paciente);
+        res = res.replace(':medicosol:', this.informeEKGDatos.medicosol);
+        res = res.replace(':fecha:', this.informeEKGDatos.fecha);
+        res = res.replace(':ritmo:', this.informeEKGDatos.ritmo);
+        res = res.replace(':frecuencia:', this.informeEKGDatos.frecuencia);
+        res = res.replace(':ejelec:', this.informeEKGDatos.ejelec);
+        res = res.replace(':ondap:', this.informeEKGDatos.ondap);
+        res = res.replace(':qrs:', this.informeEKGDatos.qrs);
+        res = res.replace(':st:', this.informeEKGDatos.st);
+        res = res.replace(':ondat:', this.informeEKGDatos.ondat);
+        res = res.replace(':pr:', this.informeEKGDatos.pr);
+        res = res.replace(':arritmia:', this.informeEKGDatos.arritmia);
+        res = res.replace(':interpretacion:', this.informeEKGDatos.interpretacion);
+        res = res.replace(':conclusion:', this.informeEKGDatos.conclusion);
+        res = res.replace(':profesional:', this.informeEKGDatos.profesional);
+        res = res.replace(':profesional_registro:', this.informeEKGDatos.profesional_registro);
+      this.informeEKG = res;
+      this.informeEjecutado.EKG = true;
+    },
+    informeEKGImprimir() {
+      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtInformeEKG'].quill.editor.delta.ops);
+      this.$htmlToPaper("prnInforme");
+      this.imprimibleInforme = "";
+    },
+    informeEcoImprimir() {
+      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtInformeEco'].quill.editor.delta.ops);
+      this.$htmlToPaper("prnInforme");
+      this.imprimibleInforme = "";
+    },
     certificadoImprimir() {
       this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtCertificado'].quill.editor.delta.ops);
+      this.$htmlToPaper("prnInforme");
+      this.imprimibleInforme = "";
+    },
+    valoraCardioImprimir() {
+      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtValoraCardio'].quill.editor.delta.ops);
       this.$htmlToPaper("prnInforme");
       this.imprimibleInforme = "";
     },
@@ -1039,6 +1386,9 @@ export default {
 
       if (this.$route.params.dato.relMedico != undefined) {
         this.medicoSeleccionado = this.consulta.relMedico.id
+        this.informeEKGDatos.profesional = this.consulta.relMedico.nombres;
+        this.valoraCardioDatos.profesional = this.consulta.relMedico.nombres;
+        this.valoraCardioDatos.profesional_registro = this.consulta.relMedico.registro_profesional;
       } else {
         this.consulta.relMedico = {
           id: 0,
@@ -1066,6 +1416,10 @@ export default {
         }.bind(this));
       }
 
+      if (this.consulta.relServicio.relEspecialidad.id == this.informeEKGDatos.especialidadId)
+        this.informeEKGDatos.visible = true;
+      if (this.consulta.relServicio.relEspecialidad.id == this.valoraCardioDatos.especialidadId)
+        this.informeEKGDatos.visible = true;
       if (this.consulta.relServicio.relEspecialidad.id == this.informeEcoEspecilidad)
         this.informeEcoVisible = true;
     }
@@ -1073,6 +1427,9 @@ export default {
       this.lectura = this.$route.params.lectura;
     }
 
+    this.valoraCardioDatos.paciente = this.consulta.relPaciente.relCliente.nombres;
+    this.informeEKGDatos.paciente = this.consulta.relPaciente.relCliente.nombres;
+    this.consulta.informeEco = `<br/><p>Fecha</p><p>${this.$moment(this.consulta.fecha).format('YYYY-MM-DD')}<p/><br/><p>Paciente</p><p>${this.consulta.relPaciente.relCliente.nombres}<p/><br/><p>Medico</p><p>${this.consulta.relMedico.nombres}<p/>`;
     this.consulta.certificado = `<br/><p>Fecha</p><p>${this.$moment(this.consulta.fecha).format('YYYY-MM-DD')}<p/><br/><p>Paciente</p><p>${this.consulta.relPaciente.relCliente.nombres}<p/><br/><p>Medico</p><p>${this.consulta.relMedico.nombres}<p/>`;
     if (this.consulta.proxima != undefined) {
       try {
@@ -1102,6 +1459,19 @@ export default {
       }.bind(this));
   },
   created() {
+    this.$store
+      .dispatch("clinica/plantillasPorEstado", 0).then(function(r) {
+        try {
+          this.valoraCardio = r.data[0].definicion;
+          this.informeEKGDatos.especialidadId = r.data[0].especialidad_id;
+          this.informeEKG = r.data[1].definicion;
+          this.valoraCardioDatos.especialidadId = r.data[1].especialidad_id;
+          this.informeEcoEspecilidad = r.data[2].especialidad_id;
+        } catch {
+          console.log("No se pudo cargar las plantillas")
+        }
+      }.bind(this));
+
     this.$store.dispatch("clinica/examenesCargarCache")
   }
 }

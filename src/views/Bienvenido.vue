@@ -1,15 +1,15 @@
 <template>
   <b-row class="mt-4">
     <b-colxx xxs="12" md="10" class="mx-auto my-auto">
-      <b-card class="auth-card">       
+      <b-card class="auth-card">
         <b-jumbotron>
           <template #header>
             <b-row class="d-inline-flex">
               <b-col>
-                <img alt="ANCRIS" width="70" src="@/assets/logos/mobile.png">
+                <img alt="ECUAMEDICA" width="70" src="@/assets/logos/mobile.png">
               </b-col>
               <b-col>
-                <h1 class="pt-4">ANCRIS</h1>
+                <h1 class="pt-4">ECUAMEDICA</h1>
               </b-col>
             </b-row>
           </template>
@@ -17,7 +17,7 @@
             Centro médico comunitario
           </template>
           <hr class="my-4">
-          <p>En ANCRIS contamos con profesionales para la prestación de servicios médicos y de diagnóstico en distintas especialidades con la finalidad de cuidar con vocación humanitaria la salud de todos en nuestra comunidad.</p>
+          <p>En ECUAMEDICA contamos con profesionales para la prestación de servicios médicos y de diagnóstico en distintas especialidades con la finalidad de cuidar con vocación humanitaria la salud de todos en nuestra comunidad.</p>
           <b-form-group label="Agendar consulta" class="has-float-label mb-4">
             <b-form-input ref="txCedula" size="sm" v-model="cedula" placeholder="Digite su numero de cédula o R.U.C" @keyup.enter="agendar()"/>
           </b-form-group>
@@ -61,7 +61,7 @@ export default {
           }
         });
       } else {
-        this.$notify("error", 
+        this.$notify("error",
           this.$t("vista.comandos.fallo") + ' ' + this.$t('vista.comandos.continuar'),
           this.$t("vista.ventas.clientes.validacion.cedula"),
           { duration: 3000,	permanent: false	});

@@ -53,11 +53,11 @@ Vue.use(contentmenu);
 Vue.use(VueScrollTo);
 Vue.use(Vuelidate);
 Vue.use(VueHtmlToPaper, printOpciones);
- 
+
 Vue.use(require('vue-moment'), {
     momentCfg
 })
-Vue.component('piaf-breadcrumb', Breadcrumb); 
+Vue.component('piaf-breadcrumb', Breadcrumb);
 Vue.component('b-refresh-button', RefreshButton);
 Vue.component('b-colxx', Colxx);
 Vue.component('table-busy', TableBusy);
@@ -74,8 +74,8 @@ Vue.mixin({
   methods: {
     async loadAppConfig() {
         this.appConfig = {
-        adminRoot: "ancris",
-        apiUrl: 'https://ancris-server.herokuapp.com/api/v4' // https://ancris-server.herokuapp.com
+        adminRoot: "ecuamedica",
+        apiUrl: 'http://localhost:9099/api/v4'
       };
     }
   },

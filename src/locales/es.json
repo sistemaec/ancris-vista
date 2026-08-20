@@ -1,6 +1,6 @@
 {
   "general": {
-    "copyright": "ANCRIS © Todos los derechos reservados."
+    "copyright": "ECUAMEDICA © Todos los derechos reservados."
   },
   "unauthorized": {
     "title": "Acceso no autorizado",
@@ -29,7 +29,7 @@
     "survey": "Encuesta",
     "todo": "Tareas",
     "app": "Vista",
-    "titulo": "Ancris",
+    "titulo": "Ecuamedica",
     "inicio": "Inicio",
     "ecuamedica": "Ecuamedica",
     "ventas": {
@@ -124,7 +124,7 @@
       "miclave": "Cambiar mi contraseña",
       "roles": "Roles"
     }
-    
+
   },
   "vista": {
     "el": "el",
@@ -565,7 +565,7 @@
       "facturas-nuevo": "nuevo",
       "facturas-modificar": "modificar"
     }
-  }, 
+  },
   "dashboards": {
     "pending-orders": "Pedidos Pendientes",
     "completed-orders": "Pedidos Completados",
@@ -988,7 +988,7 @@
   },
   "jumbotron": {
     "hello-world": "Bienvenido",
-    "lead": "ANCRIS",
+    "lead": "ECUAMEDICA",
     "lead-detail": "Centro medico comunitario",
     "learn-more": "Visitenos en internet"
   },

@@ -22,7 +22,7 @@
     "username": "Username"
   },
   "menu": {
-    "app": "ANCRIS",
+    "app": "ECUAMEDICA",
     "inicio": "Home",
     "ventas": {
       "titulo": "Sales",
@@ -226,7 +226,7 @@
           "nombres": "Last & first name are required"
         }
       }
-    }  
+    }
   },
   "rutas": {
     "frontend": {

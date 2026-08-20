@@ -3,7 +3,7 @@
     <b-colxx xxs="12" md="10" class="mx-auto my-auto">
         <b-card class="auth-card" no-body>
             <div class="position-relative image-side">
-                <p class="text-white h2">ANCRIS - Sistema Administrativo</p>
+                <p class="text-white h2">ECUAMEDICA - Sistema Administrativo</p>
                 <p class="white mb-0">
                     Digite sus credenciales de usuario para acceder.
                     <!--br />If you are not a member, please

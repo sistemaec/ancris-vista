@@ -1,14 +1,14 @@
-<template>  
+<template>
   <b-row class="mt-4">
     <b-colxx xxs="12" md="10" class="mx-auto my-auto">
       <b-jumbotron header-level="2">
         <template #header>
           <b-row class="d-inline-flex">
             <b-col>
-              <img alt="ANCRIS" width="70" src="@/assets/logos/mobile.png">
+              <img alt="ECIAMEDICA" width="70" src="@/assets/logos/mobile.png">
             </b-col>
             <b-col>
-              <h1 class="pt-4">ANCRIS</h1>
+              <h1 class="pt-4">ECUAMEDICA</h1>
             </b-col>
           </b-row>
         </template>
@@ -69,10 +69,10 @@
             </table>
           </div>
         </b-colxx>
-      </b-row>              
+      </b-row>
     </div>
   </b-row>
-  
+
 </template>
 
 <script>
@@ -128,7 +128,7 @@ export default {
             estado: 0,
             relIdentificaTipo: null
           }
-        }  
+        }
       },
       horaCita: null
     }

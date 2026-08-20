@@ -316,7 +316,7 @@ const inventarios = {
 
     // Movimientos
     async movimientosBuscar(context) {
-      // tipo, filtro, estado, desde, hasta, clase, bodega,
+      // tipoBusca, filtro, estado, desde, hasta, clase, bodega,
       let des = moment(context.rootState.movimientoBuscador.desde).format("YYYY-MM-DD");
       let has = moment(context.rootState.movimientoBuscador.hasta).format("YYYY-MM-DD");
       let txt = "_";
@@ -325,9 +325,9 @@ const inventarios = {
       }
       let bod = context.rootState.movimientoBuscador.atributo != null ? context.rootState.movimientoBuscador.atributo.id : 0;
       let estado = context.rootState.movimientoBuscador.eliminados ? 9 : 0;
-      let tipo = context.rootState.movimientoBuscador.extendida ? 1 : 0;
+      let tipoBusca = context.rootState.movimientoBuscador.extendida ? 1 : 0;
       let ruta = this.$app.appConfig.apiUrl + movimientosBuscar(
-        tipo,
+        tipoBusca,
         txt,
         estado,
         des,

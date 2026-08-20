@@ -123,7 +123,7 @@ export const consultasPacienteLimite = function(id, limite, conid) {
 }
 
 export const consultaPlantillaPorId = function(id) {
-  return `${rutaBase}/pantilla/${id}`;
+  return `${rutaBase}/plantillas/${id}`;
 }
 
 export const plantillasPorEstado = function(estado) {
