@@ -9,6 +9,7 @@ import modInventarios from "./modules/inventarios";
 import modSeguridad from "./modules/seguridad";
 import modVentas from "./modules/ventas";
 import modMaestros from "./modules/maestros";
+import modKpis from "./modules/kpis";
 import { setCurrentLanguage } from '../utils'
 
 Vue.use(Vuex)
@@ -100,6 +101,7 @@ export default new Vuex.Store({
     inventarios: modInventarios,
     seguridad: modSeguridad,
     ventas: modVentas,
-    maestros: modMaestros
+    maestros: modMaestros,
+    kpis: modKpis
   }
 })

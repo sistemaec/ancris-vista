@@ -96,6 +96,26 @@ export default function clinicaRutas() {
       component: () =>
         import(/* webpackChunkName: "pacientes" */ "@/views/clinica/ServiciosEditor.vue"),
       meta: { roles: [UserRole.Admin] },
+    },
+    {
+      path: `${traducir("rutas.especialidades")}`,
+      component: () =>
+        import(/* webpackChunkName: "especialidades" */ "@/views/clinica/Especialidades.vue"),
+      meta: { roles: [UserRole.Admin] },
+    },
+    {
+      name: "especialidades-modificar",
+      path: `${traducir("rutas.especialidades")}/${traducir("rutas.especialidades-modificar")}`,
+      component: () =>
+        import(/* webpackChunkName: "especialidades-edit" */ "@/views/clinica/EspecialidadesEditor.vue"),
+      meta: { roles: [UserRole.Admin] },
+    },
+    {
+      name: "especialidades-crear",
+      path: `${traducir("rutas.especialidades")}/${traducir("rutas.especialidades-nuevo")}`,
+      component: () =>
+        import(/* webpackChunkName: "especialidades-crear" */ "@/views/clinica/EspecialidadesEditor.vue"),
+      meta: { roles: [UserRole.Admin] },
     }
   ];
 }

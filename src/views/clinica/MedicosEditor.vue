@@ -59,6 +59,17 @@
                 </b-form-group>
               </b-colxx>
               <b-colxx xxs="12" sm="6">
+                <b-form-group :label="$t('vista.clinica.medicos.campos.costo')">
+                  <b-form-input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    v-model="medico.tarifa"
+                    @blur="normalizarTarifa()"
+                  />
+                </b-form-group>
+              </b-colxx>
+              <b-colxx xxs="12" sm="6">
                 <b-form-group :label="$t('vista.clinica.medicos.campos.usuario')">
                   <b-form-select 
                     v-model="medico.usuario_id" 
@@ -140,6 +151,7 @@ export default {
         direccion: '',
         telefonos: '',
         email: '',
+        tarifa: '0.00',
         empresa_id: 1,
         usuario_id: 0,
         estado: 0,
@@ -170,6 +182,14 @@ export default {
     }
   },
   methods: {
+    // Deja siempre dos decimales y descarta valores no numericos o negativos.
+    formatearTarifa(valor) {
+      const n = parseFloat(valor);
+      return (isNaN(n) || n < 0) ? '0.00' : n.toFixed(2);
+    },
+    normalizarTarifa() {
+      this.medico.tarifa = this.formatearTarifa(this.medico.tarifa);
+    },
     guardar() {
       this.$v.$touch();
       if (this.$v.$invalid) {
@@ -222,6 +242,8 @@ export default {
       }
     },
     procesarGuardado() {
+      // Por si se guarda sin haber salido del campo, que nunca viaje sin formato.
+      this.normalizarTarifa();
       this.medico.relEspecialidades = this.vistaEspecialidades;
       this.$store
         .dispatch("clinica/medicoGuardar", this.medico)
@@ -330,6 +352,7 @@ export default {
         direccion: this.$route.params.dato.direccion,
         telefonos: this.$route.params.dato.telefonos,
         email: this.$route.params.dato.email,
+        tarifa: this.formatearTarifa(this.$route.params.dato.tarifa),
         empresa_id: this.$route.params.dato.empresa_id,
         usuario_id: this.$route.params.dato.usuario_id,
         estado: this.$route.params.dato.estado        

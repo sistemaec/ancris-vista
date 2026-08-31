@@ -594,30 +594,17 @@ export default {
       this.$store
         .dispatch("clinica/serviciosEspecialidad", this.especialidadSel)
         .then(function(r) {
-          if (r.id == 1) {
-            if (r.respuesta != null) {
-              this.servicios = r.respuesta.data;
-            }
+          if (r.id == 1 && r.respuesta != null && Array.isArray(r.respuesta.data)) {
+            this.servicios = r.respuesta.data;
+          } else {
+            this.servicios = [ { id: 0, descripcion: this.$t('vista.clinica.consultas.seleccione-esp') } ];
           }
           this.ocupadoServicio = false;
         }.bind(this))
         .catch(function(e) {
+          this.servicios = [ { id: 0, descripcion: this.$t('vista.clinica.consultas.seleccione-esp') } ];
           this.ocupadoServicio = false;
         }.bind(this));
-
-        // Actualizar lista de medicos por especialidad
-        this.$store
-          .dispatch("clinica/medicosPorEspecialidadEstado", {
-            especialidad: this.especialidadSel,
-            estado: 0
-          })
-          .then(function(r) {
-            if (r.id == 1) {
-              if (r.respuesta != null) {
-                this.medicos = r.respuesta.data;
-              }
-            }
-          }.bind(this));
     },
     seleccionadoPaciente() {
       this.consulta.relPaciente = this.selPaciente;
@@ -670,26 +657,20 @@ export default {
           hasta: valor,
           estado: 0
         }
-        // marcar desactivados
         this.$store
           .dispatch("clinica/consultasMedicoFechaEstado", param)
           .then(function(r) {
             if (r.respuesta.length == 28) {
               this.$notify(
                 "danger", 
-                "Agendar cita", 
+                "Agendar cita",
                 "No hay horarios disponibles para este medico",
                 { duration: 3000, permanent: false }
               );  
             } else {
               horario().forEach(h => {
-                // en numero esta registrado el horario.id
-                let desactivado = h.codigo < horaActual;
-                console.log("Comparacion de horas = " + desactivado)
-                console.log(h.codigo);
-                console.log(horaActual);
+                let desactivado = false;
                 if (r.respuesta.length > 0) {
-                  // Marcar los agendados como inactivos
                   let ooo = r.respuesta.some(e => e.numero == h.id);
                   if (ooo) {
                     desactivado = true;
@@ -705,7 +686,6 @@ export default {
             console.log(e);
             this.procesandoFecha = false;
           }.bind(this));
-        
       }
     }
   },
@@ -714,26 +694,45 @@ export default {
     this.$store
       .dispatch("clinica/especialidadesTodas")
       .then(function(r) {
-        if (r.id == 1) {
-          if (r.respuesta != null) {
-            this.especialidades = r.respuesta.data;
-          }
+        if (r.id == 1 && r.respuesta != null && Array.isArray(r.respuesta.data)) {
+          this.especialidades = r.respuesta.data;
+        } else {
+          this.especialidades = [];
         }
+      }.bind(this))
+      .catch(function(e) {
+        this.especialidades = [];
+      }.bind(this));
+
+    this.$store
+      .dispatch("clinica/medicosPorEstado", 0)
+      .then(function(r) {
+        if (r.id == 1 && r.respuesta != null && Array.isArray(r.respuesta.data)) {
+          this.medicos = r.respuesta.data;
+        } else {
+          this.medicos = [ { id: 0, nombres: this.$t('vista.clinica.consultas.seleccione-esp') } ];
+        }
+      }.bind(this))
+      .catch(function(e) {
+        this.medicos = [ { id: 0, nombres: this.$t('vista.clinica.consultas.seleccione-esp') } ];
       }.bind(this));
 
     this.$store
       .dispatch("ajustes/registrosPorTabla", {
         id: 12 // Tipos de identificacion
       }).then(function(r) {
-        if (r.id == 1) {
-          if (r.respuesta != null) {
-            this.tiposIdentificacion = r.respuesta.data;
-            if (this.$route.params.publico) {
-              let tipoid = this.$route.params.cedula.length == 13 ? 0 : 1
-              this.consulta.relPaciente.relCliente.identificacion_tipo = r.respuesta.data[tipoid].id;
-            }
+        if (r.id == 1 && r.respuesta != null && Array.isArray(r.respuesta.data)) {
+          this.tiposIdentificacion = r.respuesta.data;
+          if (this.$route.params.publico) {
+            let tipoid = this.$route.params.cedula.length == 13 ? 0 : 1
+            this.consulta.relPaciente.relCliente.identificacion_tipo = r.respuesta.data[tipoid].id;
           }
+        } else {
+          this.tiposIdentificacion = [];
         }
+      }.bind(this))
+      .catch(function(e) {
+        this.tiposIdentificacion = [];
       }.bind(this));
 
     if (this.$route.params.id > 0) {

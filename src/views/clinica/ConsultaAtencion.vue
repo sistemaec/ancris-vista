@@ -90,7 +90,20 @@
     </b-row>
     <b-row class="mb-4">
       <b-colxx lg="12" md="12" sm="12">
-        <b-card :title="$t('vista.clinica.consultas.mediciones')">
+        <b-card>
+          <template #header>
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="mb-0">{{ $t('vista.clinica.consultas.mediciones') }}</h6>
+              <b-button
+                size="sm"
+                variant="outline-primary"
+                :disabled="historial.length === 0"
+                @click="graficoHistoricoVisible = true"
+              >
+                {{ $t('vista.clinica.consultas.grafico-historico') }}
+              </b-button>
+            </div>
+          </template>
           <span v-if="medicionesAnt.length > 0">{{ medicionesAnt }}</span>
           <b-list-group v-else class="card-sinborde" horizontal="md">
             <b-list-group-item v-for="med in traerMediciones()" :key="med.id" class="flex-fill">
@@ -100,9 +113,16 @@
             </b-list-group-item>
           </b-list-group>
         </b-card>
+        <historico-signos-vitales
+          :visible.sync="graficoHistoricoVisible"
+          :consultas="historial"
+          :actual="mediciones"
+          :fecha-actual="String(consulta.fecha)"
+          :paciente="consulta.relPaciente.relCliente.nombres"
+        />
       </b-colxx>
     </b-row>
-    <b-tabs content-class="mt-2" justified>
+    <b-tabs content-class="mt-2" justified @activate-tab="alActivarTab">
       <b-tab title="Atención General" active>
         <b-row> <!-- Sintomas, Exp. fisica, signos vitales, historial medico -->
           <b-colxx lg="6" md="6" sm="12">
@@ -702,13 +722,16 @@ import { quillEditor } from 'vue-quill-editor';
 import HistorialItem from '@/components/Clinica/HistorialItem.vue';
 import ProductoSeleccionar from "@/components/Inventarios/ProductoSeleccionar";
 import DiagnosticoSeleccionar from "@/components/Clinica/DiagnosticoBuscar";
+import HistoricoSignosVitales from '@/components/Clinica/HistoricoSignosVitales.vue';
 import { mapGetters } from 'vuex';
+import { aplicarValores, tomarInstantanea, construirPayload, hayCambios } from '@/utils/plantillaValores';
 
 import { slogan } from "@/constants/config";
 
 export default {
   components: {
     'historial-item': HistorialItem,
+    'historico-signos-vitales': HistoricoSignosVitales,
     'producto-seleccionar': ProductoSeleccionar,
     'diagnostico-seleccionar': DiagnosticoSeleccionar,
     'quill-editor' : quillEditor,
@@ -856,6 +879,13 @@ export default {
       informeEcoVisible: false,
       informeEcoEspecilidad: 27,
       lectura: false,
+      plantillas: {
+        valoraCardio: { id: 0, cargado: false, pendiente: false, teniaDatos: false, instantanea: null },
+        informeEKG: { id: 0, cargado: false, pendiente: false, teniaDatos: false, instantanea: null },
+        informeEco: { id: 0, cargado: false, pendiente: false, teniaDatos: false, instantanea: null },
+        certificado: { id: 0, cargado: false, pendiente: false, teniaDatos: false, instantanea: null }
+      },
+      graficoHistoricoVisible: false,
       fechasInvalidas: {
         to: new Date(), // Desactivar fechas hasta ayer
         days: [6, 0] // Sabados y domingos
@@ -1001,6 +1031,118 @@ export default {
       }
       return meds;
     },
+    // Mapa de indice de pestana a clave de plantilla. 0 y 5 no son informes.
+    claveDePestana(indice) {
+      const mapa = { 1: 'valoraCardio', 2: 'informeEKG', 3: 'informeEco', 4: 'certificado' };
+      return mapa[indice];
+    },
+    textoDePlantilla(clave) {
+      if (clave === 'valoraCardio') return this.valoraCardio;
+      if (clave === 'informeEKG') return this.informeEKG;
+      if (clave === 'informeEco') return this.consulta.informeEco;
+      return this.consulta.certificado;
+    },
+    fijarTextoDePlantilla(clave, texto) {
+      if (clave === 'valoraCardio') this.valoraCardio = texto;
+      else if (clave === 'informeEKG') this.informeEKG = texto;
+      else if (clave === 'informeEco') this.consulta.informeEco = texto;
+      else this.consulta.certificado = texto;
+    },
+    // Ecografia y Certificado son editores libres: no tienen campos.
+    datosDePlantilla(clave) {
+      if (clave === 'valoraCardio') return this.valoraCardioDatos;
+      if (clave === 'informeEKG') return this.informeEKGDatos;
+      return null;
+    },
+    // Solo viajan las plantillas visitadas que ademas cambiaron o traian datos.
+    // Una pestana no visitada no tiene instantanea, asi que nunca entra: es lo que
+    // impide que guardar una consulta borre un informe que no se abrio.
+    armarPlantillaValores() {
+      const lista = [];
+      Object.keys(this.plantillas).forEach(function(clave) {
+        const est = this.plantillas[clave];
+        if (!est.cargado || est.id <= 0) {
+          return;
+        }
+        const texto = this.textoDePlantilla(clave);
+        const datos = this.datosDePlantilla(clave);
+        if (est.teniaDatos || hayCambios(texto, datos, est.instantanea)) {
+          lista.push(construirPayload(est.id, texto, datos));
+        }
+      }.bind(this));
+      return lista;
+    },
+    alActivarTab(indiceNuevo) {
+      const clave = this.claveDePestana(indiceNuevo);
+      if (clave == undefined) {
+        return;
+      }
+      const est = this.plantillas[clave];
+      if (est.cargado) {
+        return;
+      }
+      if (this.consulta.id > 0 && !(est.id > 0)) {
+        // Las plantillas todavia no llegaron del servidor. Se deja pendiente para
+        // cargarla en cuanto lleguen, en vez de marcarla cargada con el editor en
+        // blanco: eso la enviaria vacia al guardar y pisaria el informe guardado.
+        est.pendiente = true;
+        return;
+      }
+      this.cargarPlantilla(clave);
+    },
+    // Se llama cuando llegan las plantillas, para atender las pestanas que el
+    // medico abrio antes de que estuvieran disponibles.
+    procesarPlantillasPendientes() {
+      Object.keys(this.plantillas).forEach(function(clave) {
+        const est = this.plantillas[clave];
+        if (est.pendiente && !est.cargado && est.id > 0) {
+          est.pendiente = false;
+          this.cargarPlantilla(clave);
+        }
+      }.bind(this));
+    },
+    cargarPlantilla(clave) {
+      const est = this.plantillas[clave];
+      est.cargado = true;
+      if (this.consulta.id <= 0) {
+        // Consulta nueva: no hay nada guardado que consultar.
+        est.instantanea = tomarInstantanea(this.textoDePlantilla(clave), this.datosDePlantilla(clave));
+        return;
+      }
+      // Instantanea previa: sirve para saber si el medico escribio algo mientras
+      // la peticion estaba en vuelo, y deja a est.instantanea siempre con un valor.
+      const previa = tomarInstantanea(this.textoDePlantilla(clave), this.datosDePlantilla(clave));
+      est.instantanea = previa;
+      this.$store
+        .dispatch('clinica/plantillaValoresPorConsulta', { id: this.consulta.id, plantillaId: est.id })
+        .then(function(r) {
+          const intacto = !hayCambios(this.textoDePlantilla(clave), this.datosDePlantilla(clave), previa);
+          const aplicado = aplicarValores(r.data, this.datosDePlantilla(clave));
+          if (aplicado != null) {
+            est.teniaDatos = true;
+            if (intacto) {
+              if (aplicado.texto != null) {
+                this.fijarTextoDePlantilla(clave, aplicado.texto);
+              }
+              const destino = this.datosDePlantilla(clave);
+              if (destino != null) {
+                Object.keys(aplicado.datos).forEach(function(k) {
+                  destino[k] = aplicado.datos[k];
+                });
+              }
+            }
+          }
+          if (intacto) {
+            est.instantanea = tomarInstantanea(this.textoDePlantilla(clave), this.datosDePlantilla(clave));
+          }
+          // Si no esta intacto, se conserva "previa" como instantanea para que el
+          // trabajo del medico se detecte como cambio pendiente y se guarde.
+        }.bind(this))
+        .catch(function(e) {
+          console.log(e);
+          // La instantanea previa ya quedo asignada antes de lanzar la peticion.
+        }.bind(this));
+    },
     guardar() {
       this.procesando = true;
       let exs = [];
@@ -1021,7 +1163,7 @@ export default {
         };
       });
       this.consulta.examenesSel = exs;
-      console.log(exs);
+      this.consulta.plantillaValores = this.armarPlantillaValores();
       this.consulta.estado = 3;
       this.$store
         .dispatch("clinica/consultaGuardar", this.consulta)
@@ -1105,7 +1247,35 @@ export default {
     diagnosticoSeleccionado() {
       this.consulta.diagnostico_cie = this.selDiagnostico.codigo;
     },
+    medicoFirmante() {
+      // consulta.relMedico puede quedar vacio si el listado no trajo la relacion,
+      // en ese caso se reintenta con el dato original de la ruta.
+      let med = this.consulta.relMedico;
+      if ((med == null || med.id == undefined || med.id == 0) && this.$route.params.dato != undefined) {
+        med = this.$route.params.dato.relMedico;
+      }
+      if (med == null) {
+        return { nombres: '', registro: '' };
+      }
+      return {
+        nombres: med.nombres != undefined && med.nombres != null ? med.nombres : '',
+        registro: med.registro_profesional != undefined && med.registro_profesional != null
+          ? med.registro_profesional : ''
+      };
+    },
+    reemplazarPlaceholder(texto, clave, valor) {
+      let v = (valor == undefined || valor == null) ? '' : String(valor);
+      return texto.split(':' + clave + ':').join(v);
+    },
     cargarValoraCardio() {
+      // Estos dos campos no los digita el medico: se resuelven desde la consulta.
+      let firmante = this.medicoFirmante();
+      if (!this.valoraCardioDatos.profesional) {
+        this.valoraCardioDatos.profesional = firmante.nombres;
+      }
+      if (!this.valoraCardioDatos.profesional_registro) {
+        this.valoraCardioDatos.profesional_registro = firmante.registro;
+      }
       let res = this.valoraCardio.replace(':paciente:', this.valoraCardioDatos.paciente);
       res = res.replace(':fecha:', this.valoraCardioDatos.fecha);
       res = res.replace(':paciente_edad:', this.valoraCardioDatos.paciente_edad);
@@ -1132,11 +1302,19 @@ export default {
       res = res.replace(':riesgo_nivel:', this.valoraCardioDatos.riesgo_nivel);
       res = res.replace(':escala:', this.valoraCardioDatos.escala);
       res = res.replace(':sugerencia:', this.valoraCardioDatos.sugerencia);
-      res = res.replace(':profesional:', this.valoraCardioDatos.profesional);
-      res = res.replace(':profesional_registro:', 'R.M.S.P.: ' + this.valoraCardioDatos.profesional_registro);
+      // El mas largo primero, y sin dejar "undefined" cuando no hay registro.
+      res = this.reemplazarPlaceholder(res, 'profesional_registro',
+        this.valoraCardioDatos.profesional_registro
+          ? 'R.M.S.P.: ' + this.valoraCardioDatos.profesional_registro
+          : '');
+      res = this.reemplazarPlaceholder(res, 'profesional', this.valoraCardioDatos.profesional);
       res = res.replace(':dislipidemia:', this.valoraCardioDatos.dislipidemia);
       res = res.replace(':solicitante:', this.valoraCardioDatos.solicitante);
       res = res.replace(':tipocirugia:', this.valoraCardioDatos.tipocirugia);
+      let pendientes = res.match(/:[a-z_]+:/g);
+      if (pendientes != null) {
+        console.warn('Valoracion cardiologica: placeholders sin reemplazar', pendientes);
+      }
       this.valoraCardio = res;
       this.informeEjecutado.valoraCardio = true;
     },
@@ -1161,25 +1339,31 @@ export default {
       this.informeEKG = res;
       this.informeEjecutado.EKG = true;
     },
+    imprimirInforme(refEditor) {
+      let editor = this.$refs[refEditor];
+      if (editor == null || editor.quill == null) {
+        return;
+      }
+      this.imprimibleInforme = this.convertirDeltaHtml(editor.quill.editor.delta.ops);
+      // Esperar a que Vue renderice el contenido dentro de #prnInforme antes
+      // de que $htmlToPaper lea su innerHTML, y limpiarlo recien al terminar.
+      this.$nextTick(function() {
+        this.$htmlToPaper("prnInforme", null, function() {
+          this.imprimibleInforme = "";
+        }.bind(this));
+      }.bind(this));
+    },
     informeEKGImprimir() {
-      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtInformeEKG'].quill.editor.delta.ops);
-      this.$htmlToPaper("prnInforme");
-      this.imprimibleInforme = "";
+      this.imprimirInforme('txtInformeEKG');
     },
     informeEcoImprimir() {
-      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtInformeEco'].quill.editor.delta.ops);
-      this.$htmlToPaper("prnInforme");
-      this.imprimibleInforme = "";
+      this.imprimirInforme('txtInformeEco');
     },
     certificadoImprimir() {
-      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtCertificado'].quill.editor.delta.ops);
-      this.$htmlToPaper("prnInforme");
-      this.imprimibleInforme = "";
+      this.imprimirInforme('txtCertificado');
     },
     valoraCardioImprimir() {
-      this.imprimibleInforme = this.convertirDeltaHtml(this.$refs['txtValoraCardio'].quill.editor.delta.ops);
-      this.$htmlToPaper("prnInforme");
-      this.imprimibleInforme = "";
+      this.imprimirInforme('txtValoraCardio');
     },
     examenesImprimir() {
       let res = [];
@@ -1200,9 +1384,11 @@ export default {
       });
       if (res.length > 0 || this.consulta.examenes.length > 0) {
         this.examenesSeleccion = res;
-        console.table(res);
-        this.$htmlToPaper("prnExamenes");
-        this.examenesSeleccion = [];
+        this.$nextTick(function() {
+          this.$htmlToPaper("prnExamenes", null, function() {
+            this.examenesSeleccion = [];
+          }.bind(this));
+        }.bind(this));
       } else {
         console.log("Vacio res o examenes")
       }
@@ -1353,7 +1539,10 @@ export default {
         relExamenes: this.$route.params.dato.relExamenes,
         recetaItems: this.$route.params.dato.recetaItems,
         proxima: this.$route.params.dato.proxima,
-        laboratorio: this.$route.params.dato.laboratorio
+        laboratorio: this.$route.params.dato.laboratorio,
+        certificado: '',
+        informe: '',
+        informeEco: ''
       }
 
       if (this.$route.params.dato.relServicio != null) {
@@ -1386,9 +1575,10 @@ export default {
 
       if (this.$route.params.dato.relMedico != undefined) {
         this.medicoSeleccionado = this.consulta.relMedico.id
-        this.informeEKGDatos.profesional = this.consulta.relMedico.nombres;
-        this.valoraCardioDatos.profesional = this.consulta.relMedico.nombres;
-        this.valoraCardioDatos.profesional_registro = this.consulta.relMedico.registro_profesional;
+        let firmante = this.medicoFirmante();
+        this.informeEKGDatos.profesional = firmante.nombres;
+        this.valoraCardioDatos.profesional = firmante.nombres;
+        this.valoraCardioDatos.profesional_registro = firmante.registro;
       } else {
         this.consulta.relMedico = {
           id: 0,
@@ -1413,6 +1603,10 @@ export default {
         })
         .then(function(r) {
           this.historial = r.data;
+        }.bind(this))
+        .catch(function() {
+          // El endpoint responde 404 cuando el paciente no tiene consultas previas.
+          this.historial = [];
         }.bind(this));
       }
 
@@ -1462,14 +1656,25 @@ export default {
     this.$store
       .dispatch("clinica/plantillasPorEstado", 0).then(function(r) {
         try {
+          // r.data llega ordenado por id: 0 Valoracion, 1 EKG, 2 Ecografia, 3 Certificado.
           this.valoraCardio = r.data[0].definicion;
-          this.informeEKGDatos.especialidadId = r.data[0].especialidad_id;
+          this.valoraCardioDatos.especialidadId = r.data[0].especialidad_id;
+          this.plantillas.valoraCardio.id = r.data[0].id;
           this.informeEKG = r.data[1].definicion;
-          this.valoraCardioDatos.especialidadId = r.data[1].especialidad_id;
+          this.informeEKGDatos.especialidadId = r.data[1].especialidad_id;
+          this.plantillas.informeEKG.id = r.data[1].id;
           this.informeEcoEspecilidad = r.data[2].especialidad_id;
+          this.plantillas.informeEco.id = r.data[2].id;
+          if (r.data[3] != undefined) {
+            this.plantillas.certificado.id = r.data[3].id;
+          }
         } catch {
           console.log("No se pudo cargar las plantillas")
         }
+        // Va fuera del try y despues de asignar ids y definiciones: si el medico
+        // abrio una pestana antes de que llegaran, se carga ahora. Si el try fallo
+        // a medias, atiende igualmente las plantillas cuyo id si se llego a asignar.
+        this.procesarPlantillasPendientes();
       }.bind(this));
 
     this.$store.dispatch("clinica/examenesCargarCache")

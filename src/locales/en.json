@@ -26,6 +26,7 @@
     "inicio": "Home",
     "ventas": {
       "titulo": "Sales",
+      "dashboard": "Dashboard",
       "facturas": "Invoices",
       "clientes": "Customers",
       "diario": "Sales report",
@@ -44,7 +45,12 @@
       "pacientes": "Pacientes",
       "consultas": "Consultas",
       "medicos": "Medicos",
-      "citas": "Citas"
+      "citas": "Citas",
+      "especialidades": {
+        "titulo": "Specialties",
+        "nuevo": "New",
+        "modificar": "Modify"
+      }
     },
     "ajustes": {
       "titulo": "Ajustes",
@@ -162,6 +168,9 @@
         "datos-consulta": "Consultation info",
         "mediciones": "Measures & vital signs",
         "historial": "Consultations history",
+        "grafico-historico": "History chart",
+        "grafico-titulo": "Vital signs history",
+        "grafico-sin-mediciones": "No measurements recorded",
         "consulta-general": "Consulta General",
         "informe-eco": "Informe Ecografico",
         "informe-cardio": "Informe de Electrocardiograma",
@@ -187,7 +196,9 @@
             "temperatura": "Temperature",
             "presion": "Arterial presure",
             "critmo": "Heart rate",
-            "rritmo": "Aero rate"
+            "rritmo": "Aero rate",
+            "presion-sistolica": "Systolic pressure",
+            "presion-diastolica": "Diastolic pressure"
           }
         },
         "estados": {
@@ -205,9 +216,75 @@
         "validacion": {
           "paciente": "Patient info required"
         }
+      },
+      "especialidades": {
+        "denominacion": "specialty",
+        "denominacionp": "specialties",
+        "titulop": "Specialties",
+        "lista-titulo": "Specialties list",
+        "editor-titulo": "Specialty info",
+        "editor-creando": "New",
+        "editor-modificando": "Modifying",
+        "campos": {
+          "descripcion": "Description"
+        },
+        "validacion": {
+          "descripcion": "Description is required"
+        }
       }
     },
     "ventas": {
+      "dashboard": {
+        "titulo": "Clinic dashboard",
+        "periodo": "Period",
+        "medicos": {
+          "titulo": "Doctors",
+          "total-consultas": "Total consultations",
+          "promedio-citas": "Monthly average",
+          "terminadas-pct": "% Completed",
+          "volumen": "Volume by doctor",
+          "costo": "Doctor cost per consultation",
+          "serie-mensual": "Consultations by month",
+          "distribucion-estados": "Appointments status distribution"
+        },
+        "farmacia": {
+          "titulo": "Pharmacy",
+          "venta-total": "Total sales",
+          "costo-total": "Total cost",
+          "margen-total": "Total margin",
+          "margen-pct": "% Margin",
+          "ticket-promedio": "Average ticket",
+          "rotacion-mensual": "Monthly turnover",
+          "margen-medicamento": "Margin by drug",
+          "resumen-margen": "Margin breakdown"
+        },
+        "laboratorio": {
+          "titulo": "Laboratory",
+          "total-examenes": "Total referred exams",
+          "consultas-con-examen": "Consultations with exam",
+          "top-examenes": "Most referred exams",
+          "serie-mensual": "Exams by month"
+        },
+        "campos": {
+          "medico": "Doctor",
+          "consultas": "Consultations",
+          "tarifa-pct": "% Fee",
+          "valor-promedio": "Avg consultation value",
+          "costo-medico": "Doctor cost",
+          "mes": "Month",
+          "estado": "Status",
+          "cantidad": "Quantity",
+          "medicamento": "Drug",
+          "unidades-vendidas": "Units sold",
+          "costo": "Cost",
+          "precio-venta": "Sale price",
+          "margen-unitario": "Unit margin",
+          "margen-pct": "% Margin",
+          "margen-total": "Total margin",
+          "examen": "Exam",
+          "examenes": "Exams"
+        }
+      },
       "clientes": {
         "datos-personales": "Personal info",
         "campos": {

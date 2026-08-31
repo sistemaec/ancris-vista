@@ -74,8 +74,8 @@ Vue.mixin({
   methods: {
     async loadAppConfig() {
         this.appConfig = {
-        adminRoot: "ecuamedica",
-        apiUrl: 'http://localhost:9099/api/v4'
+        adminRoot: process.env.VUE_APP_ADMIN_ROOT,
+        apiUrl: process.env.VUE_APP_API_URL
       };
     }
   },

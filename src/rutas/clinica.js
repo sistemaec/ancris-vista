@@ -122,6 +122,10 @@ export const consultasPacienteLimite = function(id, limite, conid) {
   return `${rutaBase}/consultas/paciente/${id}/limite/${limite}/consulta/${conid}`;
 }
 
+export const plantillaValoresPorConsulta = function(id, plantillaId) {
+  return `${rutaBase}/consultas/${id}/plantilla/${plantillaId}/valores`;
+}
+
 export const consultaPlantillaPorId = function(id) {
   return `${rutaBase}/plantillas/${id}`;
 }
@@ -168,6 +172,24 @@ export const serviciosEspecialidad = function(esp) {
 
 export const especialidadesTodas = function() {
   return `${rutaBase}/especialidades/todas`;
+}
+
+// ESPECIALIDADES
+
+export const especialidadesBuscar = function(tipo, filtro, estado) {
+  return `${rutaBase}/especialidades/buscar/tipo/${tipo}/estado/${estado}/filtro/${filtro}`;
+}
+
+export const especialidadRegistrada = function(id, cod, des) {
+  return `${rutaBase}/especialidades/${id}/existe/${cod}/descripcion/${des}`;
+};
+
+export const especialidadGuardar = function() {
+  return `${rutaBase}/especialidades/guardar`;
+}
+
+export const especialidadModificarEstado = function(id, estado) {
+  return `${rutaBase}/especialidades/${id}/modificar/estado/${estado}`;
 }
 
 export const examenesLista = function() {

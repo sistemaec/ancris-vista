@@ -5,6 +5,12 @@ import tipoFactura from "@/constants/tipos";
 export default function ventasRutas() {
   return [
     {
+      path: traducir("rutas.dashboard"),
+      component: () =>
+        import(/* webpackChunkName: "vdashboard" */ "@/views/ventas/Dashboard.vue"),
+      meta: { roles: [UserRole.Admin] },
+    },
+    {
       path: traducir("rutas.facturas"),
       component: () =>
       import(/* webpackChunkName: "facturas" */ "@/views/ventas/Facturas"),

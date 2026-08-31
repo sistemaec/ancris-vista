@@ -182,7 +182,7 @@
                 </tr>
                 <tr>
                   <td v-if="consultaTicket != null" align="left" valign="center" style="padding-top: 30px; padding-bottom: 30px; border-top:0; font-weight: bold; width:100% !important;">
-                    $t('vista.clinica.consultas.ticket-turno-prn') # {{ consultaTicket.numero }}
+                    {{ $t('vista.clinica.consultas.ticket-turno-prn') }} # {{ consultaTicket.numero }}
                   </td>
                   <td v-if="consultaTicket != null" align="right" valign="center" style="padding-top: 30px; padding-bottom:30px; border-top:0; font-weight: bold; width:100% !important;">
                     {{ $t('vista.clinica.consultas.campos.fecha') }}: {{ $moment(consultaTicket.fecha).format("YYYY-MM-DD") }}
@@ -778,8 +778,13 @@ export default {
     },
     imprimirTicket(p) {
       this.consultaTicket = p;
-      this.$htmlToPaper("prnTurno");
-      this.consultaTicket = null;
+      // Los v-if de #prnTurno dependen de consultaTicket: hay que esperar el
+      // render antes de que $htmlToPaper lea el innerHTML, y limpiar al final.
+      this.$nextTick(function() {
+        this.$htmlToPaper("prnTurno", null, function() {
+          this.consultaTicket = null;
+        }.bind(this));
+      }.bind(this));
     },
     noSeEncontro() {
       this.$notify("warning", 

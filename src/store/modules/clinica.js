@@ -18,11 +18,16 @@ import {
   medicoCedulaRegistrada,
   medicoModificarEstado, 
   especialidadesTodas,
+  especialidadesBuscar,
+  especialidadRegistrada,
+  especialidadGuardar,
+  especialidadModificarEstado,
   serviciosEspecialidad,
   consultasGuardarMedidas,
   consultaGuardar,
   examenesLista,
   consultasPacienteLimite,
+  plantillaValoresPorConsulta,
   plantillasPorEstado,
   serviciosBuscar,
   servicioRegistrado,
@@ -86,6 +91,13 @@ const clinica = {
       lista: []
     },
     serviciosBuscadorCache: {
+      texto: '',
+      atributo: '',
+      extendida: false,
+      eliminados: false,
+      lista: [],
+    },
+    especialidadesBuscadorCache: {
       texto: '',
       atributo: '',
       extendida: false,
@@ -210,6 +222,25 @@ const clinica = {
     },
     setCacheBusquedaServiciosAtributoIdx(state, i) {
       state.serviciosBuscadorCache.atributoIdx = i;
+    },
+
+    setCacheBusquedaEspecialidadesLista(state, l) {
+      state.especialidadesBuscadorCache.lista = l;
+    },
+    setCacheBusquedaEspecialidadesTexto(state, t) {
+      state.especialidadesBuscadorCache.texto = t;
+    },
+    setCacheBusquedaEspecialidadesExtendida(state, x) {
+      state.especialidadesBuscadorCache.extendida = x;
+    },
+    setCacheBusquedaEspecialidadesEliminados(state, e) {
+      state.especialidadesBuscadorCache.eliminados = e;
+    },
+    setCacheBusquedaEspecialidadesAtributo(state, a) {
+      state.especialidadesBuscadorCache.atributo = a;
+    },
+    setCacheBusquedaEspecialidadesAtributoIdx(state, i) {
+      state.especialidadesBuscadorCache.atributoIdx = i;
     },
 
     setBuscaConsultaDesde(state, p) {
@@ -526,6 +557,9 @@ const clinica = {
     async consultasPacienteLimite(context, p) {
       return await axios.get(this.$app.appConfig.apiUrl + consultasPacienteLimite(p.id, p.limite, p.consultaId));
     },
+    async plantillaValoresPorConsulta(context, p) {
+      return await axios.get(this.$app.appConfig.apiUrl + plantillaValoresPorConsulta(p.id, p.plantillaId));
+    },
     async buscarConsultasMedicoFecha({state}, p) {
       let estado = state.consultaBuscador.eliminados ? 9 : 0;
       let ruta = this.$app.appConfig.apiUrl + consultasMedicoFecha(
@@ -650,6 +684,44 @@ const clinica = {
     },
     async servicioModificarEstado(context, p) {
       return await axios.put(this.$app.appConfig.apiUrl + servicioModificarEstado(p.id, p.estado));
+    },
+    // ESPECIALIDADES
+    async especialidadesBuscar({state}) {
+      let estado = state.tablasBuscador.eliminados ? 9 : 0;
+      let tipo = state.tablasBuscador.extendida ? 1 : 0;
+      let ruta = this.$app.appConfig.apiUrl + especialidadesBuscar(
+        tipo,
+        state.tablasBuscador.texto,
+        estado
+      );
+      const response = await axios.get(ruta, state.remotoConfig)
+        .catch(e => {
+          return { 
+            id: -1, 
+            respuesta: e
+          };
+        });
+      return {
+        id: 1,
+        respuesta: response
+      };
+    },
+    async especialidadRegistrada(context, p) {
+      if (p.codigo.length <= 0)
+        p.codigo = '0';
+      return await axios.get(this.$app.appConfig.apiUrl + especialidadRegistrada(p.id, p.codigo, p.descripcion));
+    },
+    async especialidadGuardar(context, p) {
+      let config = {
+        url: this.$app.appConfig.apiUrl + especialidadGuardar(),
+        data: JSON.stringify(p),
+        method: 'post',
+        crossorigin: true
+      };
+      return await axios(config);
+    },
+    async especialidadModificarEstado(context, p) {
+      return await axios.put(this.$app.appConfig.apiUrl + especialidadModificarEstado(p.id, p.estado));
     },
     // TABLAS
     async examenesLista(context) {

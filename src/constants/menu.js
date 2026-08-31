@@ -31,6 +31,12 @@ const data = [
         to: `/clinica/servicios`,
         roles: [UserRole.Admin], 
       },
+      {
+        icon: "iconsminds-medical-sign",
+        label: "menu.clinica.especialidades.titulo",
+        to: `/clinica/especialidades`,
+        roles: [UserRole.Admin], 
+      },
     ]
   },
   {
@@ -39,6 +45,12 @@ const data = [
     label: "menu.ventas.titulo",
     to: `/ventas`,
     subs: [
+      {
+        icon: "iconsminds-line-chart-1",
+        label: "menu.ventas.dashboard",
+        to: `/ventas/dashboard`,
+        roles: [UserRole.Admin], 
+      },
       {
         icon: "iconsminds-letter-open",
         label: "menu.ventas.facturas.titulo",

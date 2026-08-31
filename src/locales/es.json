@@ -34,6 +34,7 @@
     "ecuamedica": "Ecuamedica",
     "ventas": {
       "titulo": "Ventas",
+      "dashboard": "Dashboard",
       "facturas": {
         "titulo": "Facturas",
         "nuevo": "Nuevo",
@@ -86,6 +87,11 @@
       },
       "servicios": {
         "titulo": "Servicios",
+        "nuevo": "Nuevo",
+        "modificar": "Modificar"
+      },
+      "especialidades": {
+        "titulo": "Especialidades",
         "nuevo": "Nuevo",
         "modificar": "Modificar"
       },
@@ -255,6 +261,7 @@
         "editor-modificando": "Modificando",
         "datos-personales": "Datos personales",
         "campos": {
+          "costo": "Costo",
           "registro": "Registro profesional",
           "usuario": "Código de usuario",
           "titulo": "Titulo"
@@ -294,6 +301,9 @@
         "otros-examenes": "Otros exámenes",
         "servicio-med": "Servicio médico",
         "titulo":"consulta",
+        "grafico-historico": "Gráfico histórico",
+        "grafico-titulo": "Histórico de signos vitales",
+        "grafico-sin-mediciones": "Sin mediciones registradas",
         "campos": {
           "paciente": "Paciente",
           "fecha": "Fecha",
@@ -324,7 +334,9 @@
             "rritmo": "Frecuencia respiratoria",
             "oxigeno": "Porc. oxígeno en la sangre",
             "imc": "IMC",
-            "saturaciono2": "Saturación de oxígeno"
+            "saturaciono2": "Saturación de oxígeno",
+            "presion-sistolica": "Presión sistólica",
+            "presion-diastolica": "Presión diastólica"
           },
           "mediciones-abreviadas": {
             "presion": "Presión",
@@ -376,9 +388,75 @@
           "especialidad": "Debe seleccionar la especialidad",
           "producto": "Debe seleccionar un producto para facturar"
         }
+      },
+      "especialidades": {
+        "denominacion": "especialidad",
+        "denominacionp": "especialidades",
+        "titulop": "Especialidades",
+        "lista-titulo": "Lista de Especialidades",
+        "editor-titulo": "Datos de la Especialidad",
+        "editor-creando": "Nueva",
+        "editor-modificando": "Modificando",
+        "campos": {
+          "descripcion": "Descripción"
+        },
+        "validacion": {
+          "descripcion": "Debe digitar la descripción"
+        }
       }
     },
     "ventas": {
+      "dashboard": {
+        "titulo": "Dashboard de la clínica",
+        "periodo": "Período",
+        "medicos": {
+          "titulo": "Médicos",
+          "total-consultas": "Total consultas",
+          "promedio-citas": "Promedio mensual",
+          "terminadas-pct": "% Terminadas",
+          "volumen": "Volumen por médico",
+          "costo": "Costo médico por consulta",
+          "serie-mensual": "Consultas por mes",
+          "distribucion-estados": "Distribución de estados de citas"
+        },
+        "farmacia": {
+          "titulo": "Farmacia",
+          "venta-total": "Venta total",
+          "costo-total": "Costo total",
+          "margen-total": "Margen total",
+          "margen-pct": "% Margen",
+          "ticket-promedio": "Ticket promedio",
+          "rotacion-mensual": "Rotación mensual",
+          "margen-medicamento": "Margen por medicamento",
+          "resumen-margen": "Composición del margen"
+        },
+        "laboratorio": {
+          "titulo": "Laboratorio",
+          "total-examenes": "Total exámenes derivados",
+          "consultas-con-examen": "Consultas con examen",
+          "top-examenes": "Exámenes más derivados",
+          "serie-mensual": "Exámenes por mes"
+        },
+        "campos": {
+          "medico": "Médico",
+          "consultas": "Consultas",
+          "tarifa-pct": "% Tarifa",
+          "valor-promedio": "Valor promedio consulta",
+          "costo-medico": "Costo médico",
+          "mes": "Mes",
+          "estado": "Estado",
+          "cantidad": "Cantidad",
+          "medicamento": "Medicamento",
+          "unidades-vendidas": "Unidades vendidas",
+          "costo": "Costo",
+          "precio-venta": "Precio venta",
+          "margen-unitario": "Margen unitario",
+          "margen-pct": "% Margen",
+          "margen-total": "Margen total",
+          "examen": "Examen",
+          "examenes": "Exámenes"
+        }
+      },
       "clientes": {
         "datos-personales": "Datos personales",
         "campos": {
