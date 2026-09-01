@@ -170,7 +170,7 @@
                         </template>
                         <b-form-select v-model="horaSeleccionada" :options="horas" class="w-100"></b-form-select>
                       </b-overlay>
-                      <b-form-invalid-feedback :state="!$v.consulta.numero.$error" >No ha seleccionado un horario</b-form-invalid-feedback>
+                      <b-form-invalid-feedback :state="!$v.consulta.hora.$error" >No ha seleccionado un horario</b-form-invalid-feedback>
                     </b-form-group>
                   </b-colxx>
                 </b-row>
@@ -211,7 +211,7 @@
 </template>
 <script>
 import { cedulaValida, ayer, horario } from '../../utils'
-const { required, numeric, email, between } = require("vuelidate/lib/validators");
+const { required, numeric, email } = require("vuelidate/lib/validators");
 import moment from 'moment';
 import Datepicker from "vuejs-datepicker";
 import {es} from 'vuejs-datepicker/dist/locale'
@@ -332,8 +332,8 @@ export default {
           return (this.$moment(new Date()).format("YYYY-MM-DD") <= this.$moment(val).format("YYYY-MM-DD"));
         },
       },
-      numero: {
-        between: between(1, 28)
+      hora: {
+        required
       }
     },
     medicoSeleccionado: {
@@ -422,7 +422,7 @@ export default {
   methods: {
     guardar(fac) {
       if (this.horaSeleccionada != null)
-        this.consulta.numero = this.horaSeleccionada;
+        this.consulta.hora = String(this.horaSeleccionada);
       this.$v.$touch();
       if (this.$v.$invalid) {
         this.$notify(
@@ -502,6 +502,7 @@ export default {
             } else {
               if (this.esPublico) {
                 this.consulta.id = res.data.cid;
+                this.consulta.numero = res.data.num;
                 this.irAExito();
               } else {
                 this.$router.go(-1);
@@ -629,7 +630,7 @@ export default {
             paciente_id: this.consulta.paciente_id,
             medico_id: this.consulta.medico_id,
             fecha: this.consulta.fecha,
-            hora: "",
+            hora: this.consulta.hora,
             motivo: this.consulta.motivo,
             sucursal_id: 1,
             estado: 0,
@@ -660,7 +661,7 @@ export default {
         this.$store
           .dispatch("clinica/consultasMedicoFechaEstado", param)
           .then(function(r) {
-            if (r.respuesta.length == 28) {
+            if (r.respuesta.length == horario().length) {
               this.$notify(
                 "danger", 
                 "Agendar cita",
@@ -671,7 +672,7 @@ export default {
               horario().forEach(h => {
                 let desactivado = false;
                 if (r.respuesta.length > 0) {
-                  let ooo = r.respuesta.some(e => e.numero == h.id);
+                  let ooo = r.respuesta.some(e => e.hora == h.id);
                   if (ooo) {
                     desactivado = true;
                   }
@@ -759,8 +760,9 @@ export default {
         }
       }
 
-      if (this.consulta.numero > 0) {
-        this.horaSeleccionada = horario()[this.consulta.numero - 1].id;
+      const slotGuardado = horario().find(h => h.id == this.consulta.hora);
+      if (slotGuardado != undefined) {
+        this.horaSeleccionada = slotGuardado.id;
       }
 
       if (this.$route.params.dato.relServicio != null && this.$route.params.dato.relServicio.relEspecialidad != null) {
