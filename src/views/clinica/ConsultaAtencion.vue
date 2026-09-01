@@ -649,51 +649,59 @@
             <b-row class="medioA4 invisible">
               <b-colxx xxs="12" class="mb-5">
                 <div style="background-color:#ffffff; height:660px; max-width:830px; font-family: Helvetica,Arial,sans-serif !important; position: relative;">
-                  <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" style="width:100%; background-color:#ffffff;border-collapse:separate !important; border-spacing:0;color:#242128; margin:0; padding-left:30px; padding-right:30px;" heigth="auto">
+                  <table style="width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0;">
                     <tbody>
                       <tr>
-                        <td align="left" valign="center" style="padding-bottom:35px; padding-top:15px; border-top:0;width:100% !important;">
-                          <img src="@/assets/logos/black.png" />
-                        </td>
-                        <td align="right" valign="center" style="padding-bottom:20px;border-top:0;width:100% !important;">
-                          <p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">
-                            {{ empresa.lema }}<br> {{ empresa.direccion }}<br> {{ empresa.telefonos }}
-                          </p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td colspan="2">
-                          <table style="width: 100%;">
+                        <td v-for="copia in 2" :key="copia" style="width:50%; vertical-align:top; padding-left:15px; padding-right:15px;">
+                          <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" style="width:100%; background-color:#ffffff;border-collapse:separate !important; border-spacing:0;color:#242128; margin:0;" heigth="auto">
                             <tbody>
                               <tr>
-                                <td style="vertical-align:middle; border-radius: 3px; padding:15px; background-color: #f9f9f9; border-right: 5px solid white;">
-                                  <p>
-                                    <span style="color:#303030; font-size: 11px;  line-height: 1.6; margin:0; padding:0;">{{ $t('vista.clinica.consultas.campos.paciente') }}:</span> {{ consulta.relPaciente.relCliente.nombres }} <br/>
-                                    <span style="color:#303030; font-size: 11px;  line-height: 1.6; margin:0; padding:0;">{{ $t('vista.clinica.consultas.campos.medico') }}:</span> {{ consulta.relMedico.nombres }}
-                                  </p>
+                                <td align="left" valign="center" style="padding-bottom:35px; padding-top:15px; border-top:0;width:100% !important;">
+                                  <img src="@/assets/logos/black.png" style="width:48px; height:48px; object-fit:contain; display:block;"/>
                                 </td>
-                                <td style="text-align: right; padding-top:0px; padding-bottom:0; vertical-align:middle; padding:15px; background-color: #f9f9f9; border-radius: 3px; border-left: 5px solid white;">
-                                  <p style="color:#8f8f8f; font-size: 11px; padding: 0; line-height: 1.6; margin:0; ">
-                                    {{ $t('vista.clinica.consultas.examenes-titulo') }}<br>
-                                    {{ consulta.fecha }}
+                                <td align="right" valign="center" style="padding-bottom:20px;border-top:0;width:100% !important;">
+                                  <p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">
+                                    {{ empresa.lema }}<br> {{ empresa.direccion }}<br> {{ empresa.telefonos }}
                                   </p>
                                 </td>
                               </tr>
-                              <tr style="margin-top: 10px; margin-bottom: 10px">
-                                <td>
-                                  <p>{{ $t('vista.clinica.consultas.otros-examenes') }}: {{ consulta.examenes }}</p>
+                              <tr>
+                                <td colspan="2">
+                                  <table style="width: 100%;">
+                                    <tbody>
+                                      <tr>
+                                        <td style="vertical-align:middle; border-radius: 3px; padding:15px; background-color: #f9f9f9; border-right: 5px solid white;">
+                                          <p>
+                                            <span style="color:#303030; font-size: 11px;  line-height: 1.6; margin:0; padding:0;">{{ $t('vista.clinica.consultas.campos.paciente') }}:</span> {{ consulta.relPaciente.relCliente.nombres }} <br/>
+                                            <span style="color:#303030; font-size: 11px;  line-height: 1.6; margin:0; padding:0;">{{ $t('vista.clinica.consultas.campos.medico') }}:</span> {{ consulta.relMedico.nombres }}
+                                          </p>
+                                        </td>
+                                        <td style="text-align: right; padding-top:0px; padding-bottom:0; vertical-align:middle; padding:15px; background-color: #f9f9f9; border-radius: 3px; border-left: 5px solid white;">
+                                          <p style="color:#8f8f8f; font-size: 11px; padding: 0; line-height: 1.6; margin:0; ">
+                                            {{ $t('vista.clinica.consultas.examenes-titulo') }}<br>
+                                            {{ consulta.fecha }}
+                                          </p>
+                                        </td>
+                                      </tr>
+                                      <tr style="margin-top: 10px; margin-bottom: 10px">
+                                        <td>
+                                          <p>{{ $t('vista.clinica.consultas.otros-examenes') }}: {{ consulta.examenes }}</p>
+                                        </td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                  <div style="display: flex; flex-wrap: wrap;">
+                                    <div style="font-size: 10px; padding-right: 15px" v-for="sel in examenesSeleccion" :key="sel.id">
+                                      <h5 class="mb-1">{{ sel.denominacion }}</h5>
+                                      <div v-for="item in sel.items" :key="item.id">
+                                        <p style="padding-left: 10px; font-size: 9px" class="mb-1">{{ item.denominacion }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
                                 </td>
                               </tr>
                             </tbody>
                           </table>
-                          <div style="display: flex; flex-wrap: wrap;">
-                            <div style="font-size: 10px; padding-right: 30px" v-for="sel in examenesSeleccion" :key="sel.id">
-                              <h5 class="mb-1">{{ sel.denominacion }}</h5>
-                              <div v-for="item in sel.items" :key="item.id">  
-                                <p style="padding-left: 10px; font-size: 9px" class="mb-1">{{ item.denominacion }}</p>
-                              </div>
-                            </div>
-                          </div>
                         </td>
                       </tr>
                     </tbody>
