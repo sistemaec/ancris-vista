@@ -31,6 +31,9 @@
       <div v-if="traerExamenes().length > 0" class="pr-4">
         <p class="mb-1 text-small"><span class="text-muted theme-color-1">{{ $t('vista.clinica.consultas.campos.orden-examenes') }}: </span> {{ traerExamenes() }}</p>
       </div>
+      <div v-if="traerProxima().length > 0" class="pr-4">
+        <p class="mb-1 text-small"><span class="text-muted theme-color-1">{{ $t('vista.clinica.consultas.campos.proxima-fecha') }}: </span> {{ traerProxima() }}</p>
+      </div>
     </div>
   </div>  
 </template>
@@ -103,6 +106,14 @@ export default {
         ret += this.$props.consulta.examenes.trim()
       }
       return ret.trimLeft()
+    },
+    traerProxima () {
+      const prox = this.$props.consulta.proxima;
+      if (prox == null) {
+        return '';
+      }
+      const f = this.$moment(prox);
+      return f.isValid() ? f.format('YYYY-MM-DD') : '';
     }
   },
   created() {
