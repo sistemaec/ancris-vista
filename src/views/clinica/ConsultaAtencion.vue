@@ -153,18 +153,17 @@
                     :disabled="lectura"
                   />
                 </b-form-group>
-                <b-form-group>
+                <!--b-form-group>
                   <b-form-group :label="$t('vista.clinica.consultas.campos.diagnostico')">
                     <b-input-group>
-                      <!--b-form-input ref="txDiagnostico" type="text" v-model="diagnosticoDescripcion" @keyup.enter="buscarDiagnostico()"/-->
                       <b-form-input v-model="diagnosticoTexto" :disabled="lectura" :placeholder="$t('vista.busqueda.digitar-enter') + ' ' + $t('vista.clinica.consultas.campos.diagnostico')" @keyup.enter.stop.prevent="buscarDiagnostico()"/>
                       <b-input-group-append is-text v-if="!diagnosticoNoSeleccionado">
                         {{ diagnosticoSeleccion.codigo }}
                       </b-input-group-append>
                     </b-input-group>
                   </b-form-group>
-                </b-form-group>
-                <b-form-group :label="$t('vista.clinica.consultas.campos.diagnostico-ext')">
+                </b-form-group-->
+                <b-form-group :label="$t('vista.clinica.consultas.campos.diagnostico')">
                   <!--b-form-input v-model="consulta.diagnostico_descripcion" :disabled="lectura"></b-form-input-->
                   <b-textarea
                     v-model="consulta.diagnostico_descripcion"

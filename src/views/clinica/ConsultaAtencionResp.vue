@@ -137,7 +137,7 @@
                     </b-input-group>
                   </b-form-group>
                 </b-form-group>
-                <b-form-group :label="$t('vista.clinica.consultas.campos.diagnostico-ext')">
+                <b-form-group :label="$t('vista.clinica.consultas.campos.diagnostico')">
                   <b-form-input v-model="consulta.diagnostico_descripcion" :disabled="lectura"></b-form-input>
                 </b-form-group>
                 <b-form-group :label="$t('vista.clinica.consultas.campos.tratamiento')">

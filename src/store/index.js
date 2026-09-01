@@ -19,8 +19,8 @@ export default new Vuex.Store({
     empresaAccedida: {
       id: 1,
       nombre: "ECUAMEDICA",
-      direccion: "Cdla. La Florida Norte Mz. 116 Solar 3",
-      telefonos: "(04)-2250623",
+      direccion: "Florida Norte manzana 136 solar 68",
+      telefonos: "0958682079",
     },
     remotoConfig: "",
     /*remotoConfig: {
