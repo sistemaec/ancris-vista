@@ -60,11 +60,6 @@
             <template #table-busy>
               <table-busy :mensaje="$t('vista.busqueda.ejecutandoq') + '...'" />
             </template>
-            <template #cell(numero)="fila">
-              <div style="text-align: center; vertical-align: middle;">
-                {{ horarioPorId(fila.item.numero) }}
-              </div>
-            </template>
             <template #cell(acciones)="row">
               <span
                 class="span-comando pt-1"
@@ -171,8 +166,8 @@
             <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" style="width:100%; background-color:#ffffff;border-collapse:separate !important; border-spacing:0;color:#242128; margin:0; padding-left:30px; padding-right:30px;" heigth="auto">
               <tbody>
                 <tr>
-                  <td align="left" valign="center" style="padding-bottom:0px; padding-top:10px; border-top:0;width:100% !important;">
-                    <img src="@/assets/logos/black.png" />
+                  <td align="left" valign="center" style="padding-bottom:0px; padding-top:10px; border-top:0; height: 48px !important; width:48px !important;">
+                    <img src="@/assets/logos/black.png" style="width:80px; height:80px; object-fit:contain; display:block;"/>                    
                   </td>
                   <td align="right" valign="center" style="padding-bottom:0px;border-top:0;width:100% !important;">
                     <p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">
@@ -236,16 +231,6 @@
             <template #table-busy>
               <table-busy :mensaje="$t('vista.busqueda.ejecutando') + '...'" />
             </template>
-            <template #head(numero)="fila">
-              <div style="text-align: right; vertical-align: middle;">
-                {{ horarioPorId(fila.label) }}
-              </div>
-            </template>
-            <template #cell(numero)="fila">
-              <div style="text-align: right; vertical-align: middle;">
-                {{ horarioPorId(fila.item.numero) }}
-              </div>
-            </template>
             <template #cell(estado)="fila">
               <b-badge :variant="$t('vista.clinica.consultas.estados.colores.' + parseInt(fila.item.estado))">{{ etiquetaEstado(fila) }}</b-badge>
             </template>
@@ -272,7 +257,6 @@ import EncabezadoConsultas from "@/containers/views/EncabezadoConsultas";
 import PacienteSeleccionar from "@/components/Clinica/PacienteSeleccionar";
 import MedicoSeleccionar from "@/components/Clinica/MedicoSeleccionar";
 import { slogan } from "@/constants/config";
-import { horario } from '../../utils'
 export default {
   components: {
     "encabezado": EncabezadoConsultas,
@@ -390,9 +374,6 @@ export default {
     },
   },
   methods: {
-    horarioPorId(id) {
-      return id > 0 ? horario()[id-1].titulo:  "";
-    },
     cambiarPagina(p) {
       this.porPagina = p;
     },
