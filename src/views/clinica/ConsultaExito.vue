@@ -5,7 +5,7 @@
         <template #header>
           <b-row class="d-inline-flex">
             <b-col>
-              <img alt="ECIAMEDICA" width="70" src="@/assets/logos/mobile.png">
+              <img alt="ECIAMEDICA" height="70" src="@/assets/logos/mobile.png">
             </b-col>
             <b-col>
               <h1 class="pt-4">ECUAMEDICA</h1>
@@ -166,7 +166,8 @@ export default {
       if (this.consulta.relMedico == null && this.$route.params.dato != null) {
         this.consulta.relMedico = this.$route.params.dato.relMedico;
       }
-      this.horaCita = this.consulta.numero > 0 ? horario()[this.consulta.numero - 1].titulo:  "";
+      const slotCita = horario().find(h => h.id == this.consulta.hora);
+      this.horaCita = slotCita != undefined ? slotCita.titulo : "";
     }
   }
 }
