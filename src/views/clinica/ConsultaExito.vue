@@ -5,7 +5,7 @@
         <template #header>
           <b-row class="d-inline-flex">
             <b-col>
-              <img alt="ECIAMEDICA" height="70" src="@/assets/logos/mobile.png">
+              <img alt="ECUAMEDICA" height="70" src="@/assets/logos/mobile.png">
             </b-col>
             <b-col>
               <h1 class="pt-4">ECUAMEDICA</h1>
@@ -19,7 +19,6 @@
         <p>Paciente: {{ consulta.relPaciente.relCliente.nombres }}</p>
         <p>Fecha: {{ $moment(consulta.fecha).format("YYYY-MM-DD") }}</p>
         <p>Turno: {{ consulta.numero }}</p>
-        <p>Hora: {{ horaCita }}</p>
         <p>Profesional: {{ consulta.relMedico.nombres }}</p>
         <p>Especialidad: {{ consulta.relServicio.descripcion }}</p>
 
@@ -35,7 +34,7 @@
               <tbody>
                 <tr>
                   <td align="left" valign="center" style="padding-bottom:0px; padding-top:10px; border-top:0;width:100% !important;">
-                    <img src="@/assets/logos/black.png" />
+                    <img src="@/assets/logos/black.png" style="width:48px; height:48px; object-fit:contain; display:block;"/>
                   </td>
                   <td align="right" valign="center" style="padding-bottom:0px;border-top:0;width:100% !important;">
                     <p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">
@@ -46,7 +45,6 @@
                 <tr>
                   <td v-if="consulta != null" align="left" valign="center" style="padding-top: 30px; padding-bottom: 30px; border-top:0; font-weight: bold; width:100% !important;">
                     TICKET DE TURNO # {{ consulta.numero }}<br>
-                    HORA: {{ horaCita }}
                   </td>
                   <td v-if="consulta != null" align="right" valign="center" style="padding-top: 30px; padding-bottom:30px; border-top:0; font-weight: bold; width:100% !important;">
                     FECHA: {{ $moment(consulta.fecha).format("YYYY-MM-DD") }}

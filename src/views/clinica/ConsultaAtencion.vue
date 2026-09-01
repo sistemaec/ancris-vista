@@ -290,7 +290,7 @@
                       <tbody>
                         <tr>
                           <td align="left" valign="center" style="padding-bottom:0px; padding-top:10px; border-top:0;width:100% !important;">
-                            <img src="@/assets/logos/black.png" />
+                            <img src="@/assets/logos/black.png" style="width:48px; height:48px; object-fit:contain; display:block;"/>
                           </td>
                           <td align="right" valign="center" style="padding-bottom:0px;border-top:0;width:100% !important;">
                             <p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">
@@ -1218,21 +1218,11 @@ export default {
       this.$store.commit("inventarios/setSelProducto", null);
     },
     eliminarItem(p) {
-      if (this.consulta.recetaItems.length == 1) {
-        this.consulta.recetaItems = [];
-      } else {
-        if (this.consulta.id > 0) {
-          var ret = this.consulta.recetaItems.filter(x => {
-            return x.id != p.item.id;
-          });
-          this.consulta.recetaItems = ret;  
-        } else {
-          var ret = this.consulta.recetaItems.filter(x => {
-            return x.relProducto.id != p.item.relProducto.id;
-          });
-          this.consulta.recetaItems = ret;  
-        }
-        
+      // Se elimina por la posicion de la fila y no por id/producto: los items
+      // recien agregados tienen id = 0 y relProducto puede ser null (texto
+      // libre), asi que filtrar por esos campos borraba todos los items a la vez.
+      if (p.index >= 0 && p.index < this.consulta.recetaItems.length) {
+        this.consulta.recetaItems.splice(p.index, 1);
       }
     },
     buscarProducto() {
@@ -1475,7 +1465,7 @@ export default {
       var converter = new QuillDeltaToHtmlConverter(delta, cfg);
       var logo = '<table><tr>' +
                       '<td align="left" valign="center" style="padding-bottom:35px; padding-top:15px; border-top:0;width:100% !important;">'+
-                          '<img src="' + require('@/assets/logos/black.png') + '" />'+
+                          '<img src="' + require('@/assets/logos/black.png') + '" style="width:48px; height:48px; object-fit:contain; display:block;"/>'+
                       '</td>'+
                       '<td align="right" valign="center" style="padding-bottom:20px;border-top:0;width:100% !important;">'+
                           '<p style="color: #8f8f8f; font-weight: normal; line-height: 1.2; font-size: 12px; white-space: nowrap; ">'+

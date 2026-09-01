@@ -6,7 +6,7 @@
           <template #header>
             <b-row class="d-inline-flex">
               <b-col>
-                <img alt="ECUAMEDICA" height="70" src="@/assets/logos/mobile.png">
+                <img alt="ECUAMEDICA" src="@/assets/logos/mobile.png" style="width:64px; height:64px; object-fit:contain; display:block;">
               </b-col>
               <b-col>
                 <h1 class="pt-4">ECUAMEDICA</h1>

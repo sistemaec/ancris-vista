@@ -4,22 +4,9 @@ import "./assets/css/vendor/dropzone.min.css";
 import 'bootstrap-vue/dist/bootstrap-vue.css'
 import "./assets/css/vendor/bootstrap.min.css";
 import "./assets/css/vendor/bootstrap.rtl.only.min.css";
-// Un solo color
-import "./assets/css/sass/themes/piaf.light.blueolympic.scss";
-import "./main";
+// El tema (piaf.<light|dark>.<color>.scss) se carga dinámicamente en main.js
+// según el valor guardado en localStorage. Ver loadTheme() en src/main.js.
 import { register } from 'register-service-worker'
-
-// Multicolor
-/*import { getThemeColor } from "./utils";
-var color = getThemeColor();
-let render = () => {
-  import("./assets/css/sass/themes/piaf." + color + ".scss").then(() => {
-    require("./main");
-  });
-  console.log("Color leido");
-  console.log(color);
-}
-render();*/
 
 if (process.env.NODE_ENV === 'production') {
   register(`${process.env.BASE_URL}service-worker.js`, {

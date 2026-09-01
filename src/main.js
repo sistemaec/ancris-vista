@@ -18,7 +18,8 @@ import vuePerfectScrollbar from 'vue-perfect-scrollbar'
 import TableBusy from './components/Common/TableBusy'
 import contentmenu from 'v-contextmenu'
 import VueScrollTo from 'vue-scrollto'
-import { getCurrentLanguage } from './utils'
+import { getCurrentLanguage, getThemeColor } from './utils'
+import { defaultColor } from './constants/config'
 import 'vue-search-select/dist/VueSearchSelect.css'
 import Vuelidate from "vuelidate";
 import "@mdi/font/css/materialdesignicons.css";
@@ -93,4 +94,21 @@ export const app = new Vue({
 })
 store.$app = app;
 router.$app = app;
-app.$mount('#app');
+
+// Carga la hoja de estilos del tema seleccionado (localStorage) antes de montar
+// la app, para evitar que se vea el tema por defecto mientras llega el css.
+const loadTheme = (color) =>
+  import(
+    /* webpackChunkName: "theme-[request]" */
+    `./assets/css/sass/themes/piaf.${color}.scss`
+  );
+
+const selectedColor = getThemeColor();
+loadTheme(selectedColor)
+  .catch((error) => {
+    console.log('>>>> src/main.js : loadTheme -> error', selectedColor, error);
+    return selectedColor === defaultColor ? null : loadTheme(defaultColor);
+  })
+  .then(() => {
+    app.$mount('#app');
+  });
